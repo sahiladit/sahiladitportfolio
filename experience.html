@@ -8,6 +8,20 @@
   <link rel="stylesheet" href="style.css">
   
   <script src="menu.js" defer></script>
+  <style>
+    .kpmg-role { align-items: center; }
+    .kpmg-role h2, .kpmg-role .incoming { margin: 0; }
+    .kpmg-role img {
+      display: block;
+      width: clamp(88px, 12vw, 108px);
+      max-width: 100%;
+      height: auto;
+      color: var(--blue, #00338d);
+    }
+    @media (max-width: 700px) {
+      .kpmg-role { gap: 14px; }
+    }
+  </style>
 </head>
 <body id="top">
   <div class="wrapper">
@@ -29,7 +43,16 @@
 </nav>
     </header>
     <main>
-<div class="detail-hero"><h1>Experience<span>.</span></h1></div><section class="detail-section"><div><h2>KPMG</h2></div><div><p class="incoming">Incoming Analyst</p></div></section>
+<div class="detail-hero"><h1>Experience<span>.</span></h1></div>
+<section class="detail-section kpmg-role">
+  <div>
+    <h2>
+      <img src="https://cdn.cookielaw.org/logos/80f0f529-1935-4858-b3ef-fd87711f2bef/fa519710-c5c4-4e89-bf8e-1c4dcd1e7be6/KPMG_NoCP_RGB.png"
+           alt="KPMG" width="108" referrerpolicy="no-referrer">
+    </h2>
+  </div>
+  <div><p class="incoming">Incoming Analyst</p></div>
+</section>
 <section class="detail-section"><div><p class="eyebrow">Oct 2024 – Sep 2025</p><h2>GDSC AISSMS COE</h2></div><div><p><strong>Co-Head, Competitive Programming</strong></p><p>I mentored junior students in data structures and algorithms and organized coding contests.</p></div></section>
 <section class="detail-section"><div><p class="eyebrow">Aug 2024 – May 2025</p><h2>CIPHERS</h2></div><div><p><strong>Technical Department Member</strong></p><p>I supported the team’s website and marketing work.</p></div></section>
 
