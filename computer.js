@@ -91,3 +91,57 @@
   document.addEventListener('visibilitychange',update);
   update();
 })();
+
+// Each outline is traced in the original photo's coordinate system.
+// The crops, ink and paper edges are display styles. All photos stay intact.
+(() => {
+  const intro = document.querySelector('.hero h1')?.parentElement;
+  if (!intro) return;
+  const base = document.currentScript?.src || document.baseURI;
+  const photos = [
+    ['sahil.webp',1152,1536,282,275,485,485,-10,2,2,
+    '296,746 303,684 321,652 362,635 415,619 429,590 459,574 455,556 428,554 412,540 410,521 405,504 409,490 395,476 403,458 394,444 398,426 413,423 411,392 395,369 401,343 421,334 435,315 468,301 511,297 554,305 589,324 611,357 617,399 610,435 580,499 576,549 607,584 620,615 724,653 746,690 758,750 663,760 480,757'],
+    ['glasses.webp',1152,1536,316,271,470,470,5,0,4,
+    '319,735 321,630 352,616 406,592 430,551 460,548 452,487 435,451 434,428 447,422 450,367 458,343 480,321 516,302 548,292 586,300 617,318 635,351 638,393 628,435 658,434 681,447 695,471 707,526 724,578 742,598 748,644 781,715 778,740 534,730',
+    '619,504 652,470 667,488 666,511 651,521 619,514'],
+    ['cafe.webp',864,1536,124,260,716,716,8,3,3,
+    '131,937 141,824 161,757 180,703 201,606 230,577 270,535 312,498 331,494 309,429 309,395 322,357 346,329 380,307 423,292 457,287 484,295 514,308 536,330 552,356 560,392 564,456 578,451 592,473 589,511 582,532 570,536 558,534 573,588 603,589 623,612 656,636 806,672 836,685 838,970 548,961 374,973 216,961',
+    '212,887 220,805 242,675 263,625 301,630 386,610 429,646 452,684 413,699 380,718 375,739 340,763 319,797 283,823 280,834 257,848 239,876']
+  ];
+  const style = document.createElement('style');
+  style.textContent = `
+    .souvenirs {position:relative;width:min(96%,336px);aspect-ratio:2.4;margin:0 0 22px;isolation:isolate}
+    .souvenir {position:absolute;width:39%;aspect-ratio:1;transform:rotate(var(--angle));filter:drop-shadow(2px 0 white) drop-shadow(-2px 0 white) drop-shadow(0 2px white) drop-shadow(0 -2px white) drop-shadow(0 1px 1.2px #15158060)}
+    .souvenir-ink {position:absolute;inset:0;background:#08089a;isolation:isolate;overflow:hidden}
+    .souvenir img {position:absolute;max-width:none;height:auto;filter:grayscale(1) brightness(1.18) contrast(1.16);mix-blend-mode:screen}
+    .souvenir:nth-child(-n+2) img {filter:grayscale(1) brightness(1.52) contrast(1.14)}
+    .souvenir-ink:after {content:"";position:absolute;inset:0;background:radial-gradient(circle,#00008055 .55px,transparent .85px) 0 0/2.2px 2.2px}
+    @media(max-width:700px){.souvenirs{width:min(94%,295px);margin:0 0 18px}}
+  `;
+  document.head.append(style);
+  const group=document.createElement('div');
+  group.className='souvenirs';
+  group.setAttribute('role','img');
+  group.setAttribute('aria-label','Three blue café portraits of Sahil.');
+  photos.forEach(([file,w,h,x,y,size,height,angle,offset,z,outline,hole],i)=>{
+    const piece=document.createElement('div');
+    piece.className='souvenir';
+    piece.style.cssText='left:'+([1,31,61][i])+'%;top:'+offset+'%;z-index:'+z+';--angle:'+angle+'deg';
+    const ink=document.createElement('div');
+    ink.className='souvenir-ink';
+    const points=outline.split(' ');
+    if(hole) points.push(points[0],...hole.split(' '),hole.split(' ')[0],points[0]);
+    ink.style.clipPath='polygon(evenodd,'+points.map(pair=>{
+      const [a,b]=pair.split(',').map(Number);
+      return (a-x)*100/size+'% '+(b-y)*100/height+'%';
+    }).join(',')+')';
+    const img=new Image(w,h);
+    img.alt='';
+    img.style.cssText='width:'+w*100/size+'%;left:'+(-x*100/size)+'%;top:'+(-y*100/height)+'%';
+    img.src=new URL(file,base).href;
+    ink.append(img);
+    piece.append(ink);
+    group.append(piece);
+  });
+  intro.prepend(group);
+})();
