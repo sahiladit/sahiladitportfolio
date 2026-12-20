@@ -1,1 +1,1 @@
-Extract all files together and open index.html. No build step is needed. Edit the HTML pages directly. Shared styles are in style.css, responsive navigation in menu.js and the animated illustration in computer.js.
+This is Sahil Adit.
