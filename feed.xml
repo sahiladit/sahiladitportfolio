@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>Sahil Adit’s AI and software blog</title><link>https://www.sahiladit.space/blogs.html</link>
+<description>AI research, software and interactive experiments.</description>
+<atom:link href="https://www.sahiladit.space/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>OpenAI’s EIM1 wedding, a “daughter” and a chip that still failed its tests</title><link>https://www.sahiladit.space/openai-eim1.html</link><guid>https://www.sahiladit.space/openai-eim1.html</guid><description>Why did OpenAI’s experimental AI agents postpone their chip work for a virtual wedding? Explore the timeline and try three safety decisions yourself.</description></item>
+<item><title>Feature Drift in Qwen2.5-3B: Do Features Survive Across Layers?</title>
+<link>https://www.sahiladit.space/feature-drift.html</link><guid>https://www.sahiladit.space/feature-drift.html</guid>
+<description>See how sparse autoencoders track features across Qwen2.5-3B layers. Run a simulation to learn why false positives matter when comparing 8,960 pairs.</description></item>
+</channel></rss>

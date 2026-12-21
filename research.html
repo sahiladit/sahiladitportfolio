@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research — Sahil Adit</title>
-  <meta name="description" content="Sahil Adit's personal website. Software, projects and research.">
+  <title>Mechanistic Interpretability Research in Qwen2.5-3B | Sahil Adit</title>
+  <meta name="description" content="Explore a study of feature drift and polysemanticity across 36 layers of Qwen2.5-3B, with results, code and a paper.">
+  <link rel="canonical" href="https://www.sahiladit.space/research.html">
   <link rel="stylesheet" href="style.css">
   
   <script src="menu.js" defer></script>
@@ -18,19 +19,17 @@
       </a>
       <button class="menu-toggle" hidden type="button" aria-expanded="false" aria-controls="navigation">[ Menu ]</button>
       <nav id="navigation" aria-label="Main navigation">
-<a href="index.html">Home</a>
 <a href="projects.html">Work</a>
 <a href="research.html" aria-current="page">Research</a>
 <a href="experience.html">Experience</a>
 <a href="achievements.html">Achievements</a>
+<a href="blogs.html">Blogs</a>
 <a href="about.html">About</a>
-<a href="skills.html">Skills</a>
-<a href="links.html">Links</a>
 </nav>
     </header>
     <main>
 <div class="detail-hero"><h1>Research<span>.</span></h1><p class="lead">How much of what a language model learns in one layer survives in the next?</p></div><section class="detail-section"><div><p class="eyebrow">Sahil Adit · 2026</p><h2>Study design</h2></div><div><p><strong>Mapping Feature Drift: Cross-Layer Correspondence and Polysemanticity in Qwen2.5-3B</strong></p><p>I trained a sparse autoencoder for each of the model’s 36 layers to isolate patterns of activity called features. I then compared features across layers and tested whether the matches were stronger than chance.</p><p class="web-links"><a href="https://github.com/sahiladit/MFD_Qwen2.5_3B">GitHub</a><a href="https://huggingface.co/thesahiladit/MFD-Qwen2.5-3B">Hugging Face</a><a href="https://doi.org/10.5281/zenodo.24141077">Paper on Zenodo</a></p></div></section>
-<section class="detail-section"><div><p class="eyebrow">Cross-layer matching</p><h2>17 of 8,960</h2></div><div><p>These matches remained statistically significant after correction for multiple comparisons. The strongest matches clustered near the beginning and end of the network.</p></div></section>
+<section class="detail-section"><div><p class="eyebrow">Cross-layer matching</p><h2>17 of 8,960</h2></div><div><p>These matches remained statistically significant after correction for multiple comparisons. The strongest matches clustered near the beginning and end of the network.</p><p><a href="feature-drift.html">Explore feature drift and simulate false positives</a></p></div></section>
 <section class="detail-section"><div><p class="eyebrow">Layer 33</p><h2>Feature F374</h2></div><div><p>One feature responded strongly to passages from several religious and philosophical traditions. Its response was much weaker on the technology and sports passages used for comparison.</p></div></section>
 
 </main>

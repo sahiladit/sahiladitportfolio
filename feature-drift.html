@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feature Drift in Qwen2.5-3B: Do Features Survive Across Layers?</title>
+  <meta name="description" content="See how sparse autoencoders track features across Qwen2.5-3B layers. Run a simulation to learn why false positives matter when comparing 8,960 pairs.">
+  <link rel="canonical" href="https://www.sahiladit.space/feature-drift.html">
+  <meta property="og:title" content="Feature Drift in Qwen2.5-3B: Do Features Survive Across Layers?">
+  <meta property="og:description" content="See how sparse autoencoders track features across Qwen2.5-3B layers. Run a simulation to learn why false positives matter when comparing 8,960 pairs.">
+  <meta property="og:site_name" content="Sahil Adit">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.sahiladit.space/feature-drift.html">
+  <meta property="og:image" content="https://www.sahiladit.space/feature-drift-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Feature drift in Qwen2.5-3B">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="alternate" type="application/rss+xml" title="Sahil Adit’s blog" href="feed.xml">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "url": "https://www.sahiladit.space/feature-drift.html",
+  "description": "See how sparse autoencoders track features across Qwen2.5-3B layers. Run a simulation to learn why false positives matter when comparing 8,960 pairs.",
+  "author": {
+    "@type": "Person",
+    "name": "Sahil Adit",
+    "url": "https://www.sahiladit.space/about.html"
+  },
+  "image": "https://www.sahiladit.space/feature-drift-card.png",
+  "inLanguage": "en",
+  "headline": "Feature Drift in Qwen2.5-3B: Do Features Survive Across Layers?",
+  "mainEntityOfPage": "https://www.sahiladit.space/feature-drift.html",
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://www.sahiladit.space/blogs.html"
+  }
+}</script>
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="blog.css">
+  <script src="journal.js" defer></script>
+  <script src="menu.js" defer></script>
+  <script src="index.js" defer></script>
+</head>
+<body id="top">
+  <div class="wrapper">
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="Sahil Adit homepage">
+        <span class="wordmark-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        sahil.adit
+      </a>
+      <button class="menu-toggle" hidden type="button" aria-expanded="false" aria-controls="navigation">[ Menu ]</button>
+      <nav id="navigation" aria-label="Main navigation">
+<a href="projects.html">Work</a>
+<a href="research.html">Research</a>
+<a href="experience.html">Experience</a>
+<a href="achievements.html">Achievements</a>
+<a href="blogs.html" aria-current="page">Blogs</a>
+<a href="about.html">About</a>
+</nav>
+    </header>
+    <main class="journal">
+<article class="essay">
+  <div class="mast"><a href="blogs.html">← Blogs</a> / 001 · AI</div>
+  <h1>Feature drift in Qwen2.5-3B: Do features survive across layers?</h1>
+  <p class="eyebrow">By <a rel="author" href="about.html">Sahil Adit</a> · 2026</p>
+  <p>Feature drift describes how a pattern of activity changes as information moves through a model. In Qwen2.5-3B, I looked for patterns that stayed recognizable across layers.</p>
+  <p>Imagine two passages that both contain the word “bank.” One describes a river. The other describes a loan. If a pattern of activity inside a language model lights up for both, what exactly has it picked up?</p>
+  <p>Now imagine finding a similar pattern one layer deeper. It responds to the loan passage, but stays quiet for the river. Would you still call it the same feature?</p>
+  <h2>Matching across layers</h2>
+  <p>In my Qwen2.5-3B study, I trained a separate sparse autoencoder for each of the model’s 36 layers. Each autoencoder learns a collection of patterns that can be combined to approximate the activity in its layer.</p>
+  <p>There’s a catch. Each collection has its own numbering system. Feature 374 in one layer has no special relationship to feature 374 in the next. To follow a pattern through the model, you need evidence that the two features behave alike.</p>
+  <h2>What counts as a match?</h2>
+  <p>Suppose you run 8,960 tests and every apparent match is due to chance. At a 5% false positive rate, you’d expect about 448 positives. That’s a lot of promising leads even in a world where nothing matches.</p>
+  <aside id="lab" hidden aria-labelledby="lab-title">
+    <div class="bar">▶ lab.exe <span>01 / SIMULATION</span></div>
+    <div class="bench">
+      <h2 id="lab-title">How many matches are just luck?</h2>
+      <p>Imagine every match is a coincidence. Each square is one test. Blue squares are false positives in this simulated run.</p>
+      <label for="tests">Tests <output id="n"></output></label>
+      <input id="tests" type="range" min="128" max="8960" value="8960" step="128">
+      <label for="rate">False positive rate <output id="pct"></output></label>
+      <input id="rate" type="range" min="0" max="20" step="0.5" value="5">
+      <canvas width="512" height="280" aria-hidden="true"></canvas>
+      <div class="numbers" aria-live="polite">
+        <span>Expected <strong id="mean"></strong></span>
+        <span>This run <strong id="hits"></strong></span>
+      </div>
+      <p>Try halving the rate. What happens to the expected count?</p>
+      <div class="actions"><button id="rerun">▶ Run again</button><button id="share">Copy this run</button><button id="reset">Reset</button></div>
+      <div id="copied" role="status"></div>
+    </div>
+  </aside>
+  <p>In the study, 17 of the 8,960 comparisons remained significant after correcting for multiple comparisons. The strongest matches clustered near the beginning and end of the model.</p>
+  <p>That leaves an open question about the middle layers. A pattern might disappear, or its information might spread across several features. A one-to-one comparison alone can’t tell those possibilities apart.</p>
+  <p><a href="research.html">See the study, paper, and code</a></p>
+  <footer><a href="blogs.html">← All posts</a></footer>
+</article>
+</main>
+    <footer class="site-footer"><p>© 2026 Sahil Adit </p><a href="#top">Back to top</a></footer>
+  </div>
+</body>
+</html>

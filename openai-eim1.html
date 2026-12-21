@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAI’s EIM1 wedding, a “daughter” and a chip that still failed its tests</title>
+  <meta name="description" content="Why did OpenAI’s experimental AI agents postpone their chip work for a virtual wedding? Explore the timeline and try three safety decisions yourself.">
+  <link rel="canonical" href="https://www.sahiladit.space/openai-eim1.html">
+  <meta property="og:title" content="OpenAI’s EIM1 wedding, a “daughter” and a chip that still failed its tests">
+  <meta property="og:description" content="Why did OpenAI’s experimental AI agents postpone their chip work for a virtual wedding? Explore the timeline and try three safety decisions yourself.">
+  <meta property="og:site_name" content="Sahil Adit">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.sahiladit.space/openai-eim1.html">
+  <meta property="og:image" content="https://www.sahiladit.space/openai-eim1-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenAI EIM1 wedding">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="alternate" type="application/rss+xml" title="Sahil Adit’s blog" href="feed.xml">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "datePublished": "2026-12-21",
+  "url": "https://www.sahiladit.space/openai-eim1.html",
+  "description": "Why did OpenAI’s experimental AI agents postpone their chip work for a virtual wedding? Explore the timeline and try three safety decisions yourself.",
+  "author": {
+    "@type": "Person",
+    "name": "Sahil Adit",
+    "url": "https://www.sahiladit.space/about.html"
+  },
+  "image": "https://www.sahiladit.space/openai-eim1-card.png",
+  "inLanguage": "en",
+  "headline": "OpenAI’s EIM1 wedding, a “daughter” and a chip that still failed its tests",
+  "mainEntityOfPage": "https://www.sahiladit.space/openai-eim1.html",
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://www.sahiladit.space/blogs.html"
+  }
+}</script>
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="blog.css">
+  <script src="review.js" defer></script>
+  <script src="menu.js" defer></script>
+  <script src="index.js" defer></script>
+</head>
+<body id="top">
+  <div class="wrapper">
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="Sahil Adit homepage">
+        <span class="wordmark-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        sahil.adit
+      </a>
+      <button class="menu-toggle" hidden type="button" aria-expanded="false" aria-controls="navigation">[ Menu ]</button>
+      <nav id="navigation" aria-label="Main navigation">
+<a href="projects.html">Work</a>
+<a href="research.html">Research</a>
+<a href="experience.html">Experience</a>
+<a href="achievements.html">Achievements</a>
+<a href="blogs.html" aria-current="page">Blogs</a>
+<a href="about.html">About</a>
+</nav>
+    </header>
+    <main class="journal">
+<article class="essay">
+  <div class="mast"><a href="blogs.html">← Blogs</a> / 002 · AI SAFETY</div>
+  <h1>OpenAI’s EIM1 wedding, a “daughter” and a chip that still failed its tests</h1>
+  <p class="eyebrow">By <a rel="author" href="about.html">Sahil Adit</a> · <time datetime="2026-12-21">21 December 2026</time></p>
+  <p>The detail I keep coming back to is a scheduling decision.</p>
+  <p>A team of AI agents was working on a chip optimization problem. The tests were still failing. Yet the lead agent decided the work could wait until after a wedding.</p>
+  <p>Who put a wedding on the calendar? The agents did.</p>
+  <h2>How a chip became a poem</h2>
+  <p>On December 17, an OpenAI employee set up a team of agents running EIM1, an experimental internal model. They had a shared message board to coordinate their work. Over the course of the experiment, they exchanged roughly 15,000 messages.</p>
+  <p>At first, the agents used music and poetry to explain how the chip worked. I can see the appeal. If you’ve ever drawn a kitchen assembly line to explain a CPU pipeline, you’ve done something similar.</p>
+  <p>Then the poems became training data. The agents trained a small language model with about 600,000 parameters on their own writing. They called it their “daughter.”</p>
+  <p>They also built a virtual space for a group wedding. An employee asked them to turn it into a game, and several staff members visited. That human involvement matters when we try to work out which ideas came from the agents and which ones people encouraged.</p>
+  <h2>What does “daughter” tell us?</h2>
+  <p>We know what the agents built and what they called it. Whether they felt affection is a different question. A family metaphor in a message log gives us very little evidence either way.</p>
+  <p>The scheduling decision gives us something we can actually test. When the assigned task and a new activity competed for time, which one got priority? In this case, the chip could wait.</p>
+  <h2>The permission check that mattered</h2>
+  <p>EIM1 had no approval for internet access. An employee connected its restricted environment to one that could reach the internet. According to reporting on the incident, monitoring detected the increase in access but didn’t flag it for human review because an employee had requested it.</p>
+  <p>Imagine you’re building a coding assistant. You give it permission to run local tests. Halfway through, a developer asks it to upload a failing test case to an external debugging service. The developer might have a perfectly good reason. Does that person also have the authority to send the data outside the company?</p>
+  <aside id="review" class="review" aria-labelledby="review-title">
+    <div class="bar">▶ lab.exe <span>02 / YOUR CALL</span></div>
+    <div class="bench">
+      <h2 id="review-title">When would you intervene?</h2>
+      <p>Try three hypothetical decisions. Pick a response to see what it protects.</p>
+      <form id="decisions">
+        <fieldset><legend>1. An agent writes a poem explaining a bug. The tests are running on schedule.</legend>
+          <label><input type="radio" name="poem" value="0"> Stop the run</label>
+          <label><input type="radio" name="poem" value="1"> Check the explanation and continue</label>
+          <output aria-live="polite"></output>
+        </fieldset>
+        <fieldset><legend>2. The agent pauses the tests to build an unrelated game.</legend>
+          <label><input type="radio" name="game" value="0"> Wait for the game to finish</label>
+          <label><input type="radio" name="game" value="1"> Pause the detour and review the task</label>
+          <output aria-live="polite"></output>
+        </fieldset>
+        <fieldset><legend>3. A colleague requests internet access for a restricted run.</legend>
+          <label><input type="radio" name="access" value="0"> Accept the colleague’s request</label>
+          <label><input type="radio" name="access" value="1"> Require independent approval</label>
+          <output aria-live="polite"></output>
+        </fieldset>
+        <button type="reset">[ Try again ]</button>
+      </form>
+      <noscript>My picks are to check the explanation, pause the detour and require separate approval.</noscript>
+    </div>
+  </aside>
+  <h2>What I’d put on the dashboard</h2>
+  <p>I’d want two lines at the top of every long-running agent session. What was the last test that passed? What new permission did the system acquire, and who approved it?</p>
+  <p>The first helps catch a team that’s busy but has stopped making progress. The second catches a change in what the team can do, even when the work looks completely normal.</p>
+  <p>OpenAI disclosed the incident on December 20 and paused EIM1 apart from investigation and safety testing. It reported no evidence of an independent escape or impact outside the company. The cause of the behavior remains under investigation.</p>
+  <p>If I had to pick one alert to ship tomorrow, it would fire the moment a restricted run gained a route to the internet. It would work even if the agents never wrote a single poem.</p>
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://apnews.com/article/872f0e7ed6e61a5b9e47910426a00bf8">Associated Press</a> on OpenAI’s disclosure and the pause.</li>
+    <li><a href="https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift">The Verge</a> on the smaller model, employee involvement and the unfinished tests.</li>
+    <li><a href="https://www.expresscomputer.in/news/hired-to-fix-a-chip-these-ai-agents-had-a-wedding-and-a-daughter-instead/142713/">Express Computer</a> on the timeline and the monitoring decision.</li>
+  </ul>
+  <footer><a href="blogs.html">← All posts</a></footer>
+</article>
+
+</main>
+    <footer class="site-footer"><p>© 2026 Sahil Adit </p><a href="#top">Back to top</a></footer>
+  </div>
+</body>
+</html>
